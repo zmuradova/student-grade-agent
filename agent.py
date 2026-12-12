@@ -48,6 +48,9 @@ DOCUMENTATION = [
 os.chdir(Path(__file__).resolve().parent)
 os.environ["OLLAMA_API_BASE"] = OLLAMA_URL
 
+# Aider is often installed in ~/.local/bin, which may be missing from PATH
+os.environ["PATH"] += os.pathsep + str(Path.home() / ".local" / "bin")
+
 
 # Generate embeddings using Ollama
 
