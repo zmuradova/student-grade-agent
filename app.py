@@ -153,6 +153,10 @@ def api_students():
 def api_count():
     return jsonify({'count': count_students(students)})
 
+@app.route('/api/passed', methods=['GET'])
+def api_passed():
+    return jsonify(get_passed_students(students))
+
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 5000))
     app.run(host='0.0.0.0', port=port, use_reloader=True)
