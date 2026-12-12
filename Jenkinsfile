@@ -13,6 +13,8 @@ pipeline {
     environment {
         IMAGE_NAME = 'student-grade-manager'
         CONTAINER_NAME = 'grade-manager'
+        // Jenkins on macOS has a minimal PATH; make docker findable
+        PATH = "/usr/local/bin:/opt/homebrew/bin:/Applications/Docker.app/Contents/Resources/bin:${env.PATH}"
     }
 
     stages {
